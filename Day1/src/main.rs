@@ -19,12 +19,31 @@ fn main() -> std::io::Result<()> {
         v.push((*key, *val));
     }
     v.sort_by_key(|a| a.1);
-    let mut prod = 1;
-    let mut vals: Vec<&u32> = Vec::new();
+    let mut prod_most_common = 1;
+    let mut vals_for_most_common: Vec<&u32> = Vec::new();
+
+    // Most common IDs = Part One
     for i in 1..=3 {
-        vals.push(&v[v.len() - i].0);
-        prod *= v[v.len() - i].0;
+        vals_for_most_common.push(&v[v.len() - i].0);
+        prod_most_common *= v[v.len() - i].0;
     }
-    println!("Product of [{:?}] = {}", vals, prod);
+
+    let mut prod_least_common = 1;
+    let mut vals_for_least_common: Vec<&u32> = Vec::new();
+
+    // Least common IDs = Part Two
+    for i in 0..=2 {
+        vals_for_least_common.push(&v[i].0);
+        prod_least_common *= v[i].0;
+    }
+    println!(
+        "Product of [{:?}] (most common IDs) = {}",
+        vals_for_most_common, prod_most_common
+    );
+
+    println!(
+        "Product of [{:?}] (least common IDs) = {}",
+        vals_for_least_common, prod_least_common
+    );
     Ok(())
 }
